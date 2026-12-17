@@ -72,7 +72,7 @@
 #' @examples
 #' # scatter plot, coloured, themed: one call
 #' kplotly(iris, "Sepal.Length", "Sepal.Width", color = "Species",
-#'         title = "Iris", theme = "inrae")
+#'         title = "Iris", theme = "minimal")
 #'
 #' # a time series: several columns at once, with a range slider
 #' d <- data.frame(

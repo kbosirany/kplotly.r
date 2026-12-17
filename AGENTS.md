@@ -39,6 +39,13 @@ maintenance, stability for the code that calls kplotly.r.
   the margin on its side; a top or bottom legend scrolls beyond a quarter
   of the figure (`maxheight = 0.25`).
 
+- 2026-12-18 (#6): kplotly.r refers to no institution, like kggplot
+  (kbosirany/kggplot#28). The INRAE theme and palette are in
+  `kplotly.r.inrae`. Done while few callers exist: removing
+  `theme = "inrae"` breaks the code that calls it. Rejected: one INRAE
+  package for both kggplot and kplotly.r (kggplot.inrae would then
+  depend on kplotly.r).
+
 ## Check a change
 
 ```bash

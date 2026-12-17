@@ -33,7 +33,7 @@ name of a registered palette, or \code{NULL}.}
 \description{
 A kplotly \emph{theme} bundles plotly.js layout attributes (fonts, background,
 grid, axes) and (optionally) a colour palette under one name, so
-\code{kplotly(..., theme = "inrae")} styles the whole plot. Register your own
+\code{kplotly(..., theme = "minimal")} styles the whole plot. Register your own
 with \code{kply_register_theme()} and \code{kply_register_palette()}.
 }
 \details{
@@ -42,9 +42,10 @@ list of plotly.js layout attributes. Set \code{options(kplotly.theme = )} and
 \code{options(kplotly.palette = )} to change the defaults session-wide.
 
 Built-in themes: \code{default} (plotly.js defaults), \code{minimal} (white
-background, light grid), \code{bw} (white background, framed panel) and
-\code{inrae} (colours of the INRAE graphic charter). Built-in palettes:
-\code{plotly} (the plotly.js default colours), \code{inrae} and \code{okabe_ito}.
+background, light grid) and \code{bw} (white background, framed panel).
+Built-in palettes: \code{plotly} (the plotly.js default colours) and
+\code{okabe_ito}. An institution's theme lives in its own package, which
+registers it when loaded (e.g. \code{kplotly.r.inrae}).
 }
 \examples{
 kply_themes()
