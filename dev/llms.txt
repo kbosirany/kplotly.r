@@ -19,7 +19,6 @@ on htmlwidgets, not on the plotly R package and its dependencies.
 ## Installation
 
 ``` r
-
 # install.packages("pak")
 pak::pak("kbosirany/kplotly.r")
 ```
@@ -27,7 +26,6 @@ pak::pak("kbosirany/kplotly.r")
 ## Example
 
 ``` r
-
 library(kplotly.r)
 
 # A time series: several columns, a range slider and a unified hover

@@ -17,7 +17,6 @@ and a hover that shows every series at the hovered date. Several `y`
 columns (or `"all"`) are stacked and coloured by series.
 
 ``` r
-
 set.seed(1)
 weather <- data.frame(date = as.Date("2024-01-01") + 0:364)
 weather$rain <- rgamma(365, 0.4, 0.1)
@@ -29,7 +28,6 @@ The `vars` argument of kplot and TSstudio style calls is accepted, and
 `slider` turns the range slider on or off:
 
 ``` r
-
 kplotly(weather, vars = list(x = "date", y = "all"), type = "point",
         slider = FALSE)
 ```
@@ -37,7 +35,6 @@ kplotly(weather, vars = list(x = "date", y = "all"), type = "point",
 A `ts` object works too:
 
 ``` r
-
 kplotly(AirPassengers, title = "Air passengers", theme = "minimal")
 ```
 
@@ -49,7 +46,6 @@ categories) or set with `type`:
 lists them.
 
 ``` r
-
 kply_types()
 #> [1] "point" "line"  "step"  "area"  "bar"   "col"
 kplotly(iris, "Sepal.Length", "Sepal.Width", color = "Species",
@@ -60,7 +56,6 @@ A string that is not a column names the layer in the legend, and
 [`I()`](https://rdrr.io/r/base/AsIs.html) gives a fixed value:
 
 ``` r
-
 obs <- data.frame(t = 1:20, v = (1:20)^1.2 + rnorm(20))
 sim <- data.frame(t = 1:20, v = (1:20)^1.2)
 kplotly(obs, "t", "v", color = "Observed", type = "point") +
@@ -73,7 +68,6 @@ kplotly(obs, "t", "v", color = "Observed", type = "point") +
 once; clicking it hides the level in every layer.
 
 ``` r
-
 kplotly(obs, "t", "v", color = "Observed", type = "point") +
   kplotly(sim, "t", "v", color = "Simulated", type = "line") +
   kplotly(obs, "t", "v", color = "Observed", type = "line",
@@ -83,7 +77,6 @@ kplotly(obs, "t", "v", color = "Observed", type = "point") +
 Pipe-friendly modifiers change a plot afterwards:
 
 ``` r
-
 kplotly(weather, "date", "temp") |>
   kply_add(type = "point", opacity = 0.4) |>
   kply_labs(title = "Temperature", y = "°C") |>
@@ -94,7 +87,6 @@ kplotly(weather, "date", "temp") |>
 ## Themes and palettes
 
 ``` r
-
 kply_themes()
 #> [1] "default" "minimal" "bw"      "inrae"
 kply_palettes()
@@ -120,7 +112,6 @@ Any plotly.js attribute is reachable:
   (e.g. [`htmlwidgets::onRender()`](https://rdrr.io/pkg/htmlwidgets/man/onRender.html)).
 
 ``` r
-
 kplotly(weather, "date", "rain", type = "bar") |>
   kply_layout(yaxis = list(type = "log")) |>
   kply_config(locale = "fr")
@@ -138,7 +129,6 @@ writes an HTML file.
 Types, themes and palettes live in registries:
 
 ``` r
-
 kply_register_type(
   "linepoint", list(type = "scatter", mode = "lines+markers"),
   color = c("marker.color", "line.color"), sort = TRUE
