@@ -2,6 +2,14 @@
 
 ## kplotly.r 0.0.0.9000
 
+- Breaking: the theme and the palette `inrae` are removed, so kplotly.r
+  refers to no institution, like kggplot
+  ([\#6](https://github.com/kbosirany/kplotly.r/issues/6)). They move to
+  the package `kplotly.r.inrae`
+  (forge.inrae.fr/kevin.orlando/kplotly.r.inrae), which registers them
+  when loaded. Replace `theme = "inrae"` with a neutral theme
+  (`"minimal"`, `"bw"`) or load that package.
+
 - A horizontal legend (`legend = "bottom"` or `"top"`) no longer covers
   the plot and the range slider when it has many entries: plotly.js
   reserves no margin for a legend anchored to the figure, so the widget
@@ -28,8 +36,7 @@
 
 - Layer types: `point`, `line`, `step`, `area`, `bar` (alias `col`),
   guessed from the data when omitted. Themes: `default`, `minimal`,
-  `bw`, `inrae`. Palettes: `plotly`, `inrae`, `okabe_ito`. All in
-  extensible registries.
+  `bw`. Palettes: `plotly`, `okabe_ito`. All in extensible registries.
 
 - Composition: `+` between two `kplotly` objects, `kplotly(p, data)`,
   [`kply_add()`](https://kbosirany.github.io/kplotly.r/dev/reference/kply_modify.md),

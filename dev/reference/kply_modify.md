@@ -73,7 +73,7 @@ d <- data.frame(date = as.Date("2024-01-01") + 0:59, v = cumsum(rnorm(60)))
 kplotly(d, "date", "v", type = "point") |>
   kply_add(type = "line") |>
   kply_labs(title = "Random walk", y = "Level") |>
-  kply_theme("inrae") |>
+  kply_theme("minimal") |>
   kply_legend("bottom") |>
   kply_slider(FALSE) |>
   kply_layout(yaxis = list(zeroline = TRUE))

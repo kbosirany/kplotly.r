@@ -80,7 +80,7 @@ Pipe-friendly modifiers change a plot afterwards:
 kplotly(weather, "date", "temp") |>
   kply_add(type = "point", opacity = 0.4) |>
   kply_labs(title = "Temperature", y = "°C") |>
-  kply_theme("inrae") |>
+  kply_theme("minimal") |>
   kply_legend("bottom")
 ```
 
@@ -88,10 +88,10 @@ kplotly(weather, "date", "temp") |>
 
 ``` r
 kply_themes()
-#> [1] "default" "minimal" "bw"      "inrae"
+#> [1] "default" "minimal" "bw"
 kply_palettes()
-#> [1] "plotly"    "inrae"     "okabe_ito"
-kplotly(weather, "date", c("rain", "temp"), theme = "inrae")
+#> [1] "plotly"    "okabe_ito"
+kplotly(weather, "date", c("rain", "temp"), theme = "bw", palette = "okabe_ito")
 ```
 
 `palette` takes a palette name, colours (named to fix the colour of a

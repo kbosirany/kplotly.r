@@ -2,8 +2,9 @@
 
 A kplotly *theme* bundles plotly.js layout attributes (fonts,
 background, grid, axes) and (optionally) a colour palette under one
-name, so `kplotly(..., theme = "inrae")` styles the whole plot. Register
-your own with `kply_register_theme()` and `kply_register_palette()`.
+name, so `kplotly(..., theme = "minimal")` styles the whole plot.
+Register your own with `kply_register_theme()` and
+`kply_register_palette()`.
 
 ## Usage
 
@@ -51,15 +52,16 @@ can be a registered name or a list of plotly.js layout attributes. Set
 the defaults session-wide.
 
 Built-in themes: `default` (plotly.js defaults), `minimal` (white
-background, light grid), `bw` (white background, framed panel) and
-`inrae` (colours of the INRAE graphic charter). Built-in palettes:
-`plotly` (the plotly.js default colours), `inrae` and `okabe_ito`.
+background, light grid) and `bw` (white background, framed panel).
+Built-in palettes: `plotly` (the plotly.js default colours) and
+`okabe_ito`. An institution's theme lives in its own package, which
+registers it when loaded (e.g. `kplotly.r.inrae`).
 
 ## Examples
 
 ``` r
 kply_themes()
-#> [1] "default" "minimal" "bw"      "inrae"  
+#> [1] "default" "minimal" "bw"     
 kply_register_palette("traffic", c("#2ecc71", "#f1c40f", "#e74c3c"))
 kply_register_theme(
   "traffic", list(plot_bgcolor = "#fafafa"), palette = "traffic"
