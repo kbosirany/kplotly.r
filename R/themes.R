@@ -2,7 +2,7 @@
 #'
 #' A kplotly *theme* bundles plotly.js layout attributes (fonts, background,
 #' grid, axes) and (optionally) a colour palette under one name, so
-#' `kplotly(..., theme = "inrae")` styles the whole plot. Register your own
+#' `kplotly(..., theme = "minimal")` styles the whole plot. Register your own
 #' with `kply_register_theme()` and `kply_register_palette()`.
 #'
 #' A `theme` argument accepted by [kplotly()] can be a registered name or a
@@ -10,9 +10,10 @@
 #' `options(kplotly.palette = )` to change the defaults session-wide.
 #'
 #' Built-in themes: `default` (plotly.js defaults), `minimal` (white
-#' background, light grid), `bw` (white background, framed panel) and
-#' `inrae` (colours of the INRAE graphic charter). Built-in palettes:
-#' `plotly` (the plotly.js default colours), `inrae` and `okabe_ito`.
+#' background, light grid) and `bw` (white background, framed panel).
+#' Built-in palettes: `plotly` (the plotly.js default colours) and
+#' `okabe_ito`. An institution's theme lives in its own package, which
+#' registers it when loaded (e.g. `kplotly.r.inrae`).
 #'
 #' @param name Name of the theme or palette.
 #' @param layout Named list of plotly.js layout attributes, merged under the
@@ -68,11 +69,6 @@ register_builtin_palettes <- function() {
       "#e377c2", "#7f7f7f", "#bcbd22", "#17becf")
   )
   kply_register_palette(
-    "inrae",
-    c("#00a3a6", "#9dc544", "#423089", "#ed6e6c", "#c4c0b3", "#9ed6e3",
-      "#797870")
-  )
-  kply_register_palette(
     "okabe_ito",
     c("#E69F00", "#56B4E9", "#009E73", "#F0E442", "#0072B2", "#D55E00",
       "#CC79A7", "#999999")
@@ -101,30 +97,8 @@ register_builtin_themes <- function() {
     ),
     palette = "plotly"
   )
-  kply_register_theme("inrae", theme_inrae(), palette = "inrae")
 }
 
-# Colours of the INRAE graphic charter v4.2 (April 2024, p. 14-15), as in the
-# theme "inrae" of kggplot: complementary greys for the text, the grid and the
-# frame. The charter (p. 16) sets Raleway for titles and Avenir Next Pro
-# Condensed for the text; no font is forced, the browser falls back on its
-# sans-serif font when they are not installed.
-theme_inrae <- function() {
-  pal <- .kply$palettes[["inrae"]]
-  axis <- list(
-    gridcolor = pal[5L], griddash = "dot", zeroline = FALSE,
-    showline = TRUE, linecolor = pal[7L], mirror = TRUE,
-    tickfont = list(color = pal[7L])
-  )
-  list(
-    font = list(family = "'Avenir Next Condensed', sans-serif"),
-    title = list(
-      font = list(family = "Raleway, sans-serif", size = 20, weight = "bold")
-    ),
-    paper_bgcolor = "white", plot_bgcolor = "white",
-    xaxis = axis, yaxis = axis
-  )
-}
 
 # Resolve `theme` to list(layout = <list>, palette = <colours>)
 resolve_theme <- function(theme = NULL) {

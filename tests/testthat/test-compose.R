@@ -1,9 +1,9 @@
 test_that("`+` appends layers and settings of the right side win", {
   a <- kplotly(weather, "date", "rain", theme = "bw")
-  b <- kplotly(weather, "date", "temp", theme = "inrae", legend = "bottom")
+  b <- kplotly(weather, "date", "temp", theme = "minimal", legend = "bottom")
   p <- a + b
   expect_length(p$layers, 2)
-  expect_equal(p$theme, "inrae")
+  expect_equal(p$theme, "minimal")
   expect_equal(p$legend, "bottom")
   expect_error(a + 1, "function")
 })

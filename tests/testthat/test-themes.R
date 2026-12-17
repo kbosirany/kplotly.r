@@ -1,12 +1,14 @@
 test_that("themes and palettes are registered", {
-  expect_true(all(c("default", "minimal", "bw", "inrae") %in% kply_themes()))
-  expect_true(all(c("plotly", "inrae", "okabe_ito") %in% kply_palettes()))
+  expect_true(all(c("default", "minimal", "bw") %in% kply_themes()))
+  expect_true(all(c("plotly", "okabe_ito") %in% kply_palettes()))
+  # an institution's theme comes from its own package (#6)
+  expect_false("inrae" %in% c(kply_themes(), kply_palettes()))
 })
 
-test_that("the inrae theme brings its palette and layout", {
-  f <- fig(kplotly(weather, "date", c("rain", "temp"), theme = "inrae"))
-  expect_equal(f$data[[1]]$line$color, "#00a3a6")
-  expect_equal(f$layout$xaxis$griddash, "dot")
+test_that("a built-in theme brings its palette and layout", {
+  f <- fig(kplotly(weather, "date", c("rain", "temp"), theme = "minimal"))
+  expect_equal(f$data[[1]]$line$color, "#1f77b4")
+  expect_equal(f$layout$plot_bgcolor, "white")
 })
 
 test_that("palettes: names, vectors, named vectors and functions", {
@@ -28,7 +30,7 @@ test_that("palettes: names, vectors, named vectors and functions", {
 test_that("a list theme and the options are accepted", {
   f <- fig(kplotly(weather, "date", "temp", theme = list(plot_bgcolor = "red")))
   expect_equal(f$layout$plot_bgcolor, "red")
-  withr::local_options(kplotly.theme = "bw", kplotly.palette = "inrae")
+  withr::local_options(kplotly.theme = "bw", kplotly.palette = "okabe_ito")
   g <- fig(kplotly(weather, "date", "temp", theme = NULL))
   expect_true(g$layout$xaxis$mirror)
   expect_error(fig(kplotly(weather, "date", "temp", theme = "nope")),

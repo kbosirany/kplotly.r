@@ -55,7 +55,7 @@ kplotly(weather, vars = list(x = "date", y = "all"), type = "point")
 # Superpose layers: shared colours, one legend entry per level
 obs <- data.frame(t = 1:20, v = (1:20)^1.2 + rnorm(20))
 sim <- data.frame(t = 1:20, v = (1:20)^1.2)
-kplotly(obs, "t", "v", color = "Observed", type = "point", theme = "inrae") +
+kplotly(obs, "t", "v", color = "Observed", type = "point", theme = "minimal") +
   kplotly(sim, "t", "v", color = "Simulated", type = "line")
 
 # Any plotly.js layout attribute, and the htmlwidget for Shiny
