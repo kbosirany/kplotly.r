@@ -6,7 +6,7 @@ run devtools::build_readme(). -->
 
 <!-- badges: start -->
 
-[![R-CMD-check](https://github.com/kbosirany/kplotly.r/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/kbosirany/kplotly.r/actions/workflows/R-CMD-check.yaml)
+[![CI](https://github.com/kbosirany/kplotly.r/actions/workflows/CI.yaml/badge.svg)](https://github.com/kbosirany/kplotly.r/actions/workflows/CI.yaml)
 [![Codecov test
 coverage](https://codecov.io/gh/kbosirany/kplotly.r/graph/badge.svg)](https://app.codecov.io/gh/kbosirany/kplotly.r)
 [![Lifecycle:
