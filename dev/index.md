@@ -50,9 +50,9 @@ as_htmlwidget(p)
 ```
 
 See
-[`vignette("kplotly")`](https://kbosirany.github.io/kplotly.r/dev/articles/kplotly.md)
+[`vignette("kplotly-r")`](https://kbosirany.github.io/kplotly.r/dev/articles/kplotly-r.md)
 (“Get started”) for the full tour.
 
 Branch, version and release conventions are those of
 [kpkg.r](https://github.com/kbosirany/kpkg.r):
-`vignette("workflow", package = "kpkg.r")`.
+`vignette("kpkg-r", package = "kpkg.r")`.
