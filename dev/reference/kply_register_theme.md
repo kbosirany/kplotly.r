@@ -27,7 +27,10 @@ kply_palettes()
 - layout:
 
   Named list of plotly.js layout attributes, merged under the attributes
-  set by kplotly (titles, legend, slider).
+  set by kplotly (titles, legend, slider), or a function without
+  arguments that returns this list. The function is called each time a
+  plot is built, so a theme can read options set after it was registered
+  (e.g. a font family), as `kgg_register_theme()` does.
 
 - palette:
 

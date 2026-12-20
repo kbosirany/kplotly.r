@@ -68,7 +68,10 @@ with <code>kply_register_theme()</code> and <code>kply_register_palette()</code>
 
 <dt id="arg-layout">layout<a class="anchor" aria-label="anchor" href="#arg-layout"></a></dt>
 <dd><p>Named list of plotly.js layout attributes, merged under the
-attributes set by kplotly (titles, legend, slider).</p></dd>
+attributes set by kplotly (titles, legend, slider), or a function
+without arguments that returns this list. The function is called each
+time a plot is built, so a theme can read options set after it was
+registered (e.g. a font family), as <code>kgg_register_theme()</code> does.</p></dd>
 
 
 <dt id="arg-palette">palette<a class="anchor" aria-label="anchor" href="#arg-palette"></a></dt>
