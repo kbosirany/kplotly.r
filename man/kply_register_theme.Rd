@@ -19,7 +19,10 @@ kply_palettes()
 \item{name}{Name of the theme or palette.}
 
 \item{layout}{Named list of plotly.js layout attributes, merged under the
-attributes set by kplotly (titles, legend, slider).}
+attributes set by kplotly (titles, legend, slider), or a function
+without arguments that returns this list. The function is called each
+time a plot is built, so a theme can read options set after it was
+registered (e.g. a font family), as \code{kgg_register_theme()} does.}
 
 \item{palette}{Colours of the theme: a character vector of colours, the
 name of a registered palette, or \code{NULL}.}

@@ -17,7 +17,10 @@
 #'
 #' @param name Name of the theme or palette.
 #' @param layout Named list of plotly.js layout attributes, merged under the
-#'   attributes set by kplotly (titles, legend, slider).
+#'   attributes set by kplotly (titles, legend, slider), or a function
+#'   without arguments that returns this list. The function is called each
+#'   time a plot is built, so a theme can read options set after it was
+#'   registered (e.g. a font family), as `kgg_register_theme()` does.
 #' @param palette Colours of the theme: a character vector of colours, the
 #'   name of a registered palette, or `NULL`.
 #' @param colors Character vector of colours (or a function of `n`).
@@ -37,9 +40,12 @@
 #' @export
 kply_register_theme <- function(name, layout = list(), palette = NULL) {
   stopifnot(is.character(name), length(name) == 1L)
-  if (!is.list(layout)) {
-    stop("`layout` must be a list of plotly.js layout attributes.",
-         call. = FALSE)
+  if (!is.list(layout) && !is.function(layout)) {
+    stop(
+      "`layout` must be a list of plotly.js layout attributes ",
+      "or a function returning one.",
+      call. = FALSE
+    )
   }
   .kply$themes[[name]] <- list(layout = layout, palette = palette)
   invisible(name)
@@ -115,6 +121,15 @@ resolve_theme <- function(theme = NULL) {
       paste(kply_themes(), collapse = ", "), ".",
       call. = FALSE
     )
+  }
+
+  # A function layout is called now, at build time, to read current options
+  if (is.function(entry$layout)) {
+    entry$layout <- entry$layout()
+    if (!is.list(entry$layout)) {
+      stop("The layout function of theme '", theme,
+           "' must return a list.", call. = FALSE)
+    }
   }
   entry
 }

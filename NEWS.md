@@ -1,5 +1,10 @@
 # kplotly.r 0.0.0.9000
 
+* `kply_register_theme()` accepts a function as `layout`, called each time
+  a plot is built, like `kgg_register_theme()` in kggplot (#10). A theme
+  can then read options set after it was registered, such as a font
+  family.
+
 * Breaking: the theme and the palette `inrae` are removed, so kplotly.r
   refers to no institution, like kggplot (#6). They move to the package
   `kplotly.r.inrae` (forge.inrae.fr/kevin.orlando/kplotly.r.inrae), which
