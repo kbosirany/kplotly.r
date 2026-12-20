@@ -64,8 +64,8 @@ p <- kplotly(iris, "Sepal.Length", "Sepal.Width", color = "Species") |>
 as_htmlwidget(p)
 ```
 
-See `vignette("kplotly")` (“Get started”) for the full tour.
+See `vignette("kplotly-r")` (“Get started”) for the full tour.
 
 Branch, version and release conventions are those of
 [kpkg.r](https://github.com/kbosirany/kpkg.r):
-`vignette("workflow", package = "kpkg.r")`.
+`vignette("kpkg-r", package = "kpkg.r")`.
