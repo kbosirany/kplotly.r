@@ -50,3 +50,22 @@ test_that("custom themes can be registered", {
   expect_equal(f$data[[1]]$line$color, "#2ecc71")
   expect_error(kply_register_theme("x", "bad"), "layout")
 })
+
+test_that("a function layout is called when the plot is built (#10)", {
+  kply_register_theme("lazy", function() {
+    list(font = list(family = getOption("kplotly.test.family", "Arial")))
+  })
+  kply_register_theme("broken", function() "bad")
+  on.exit({
+    .kply$themes$lazy <- NULL
+    .kply$themes$broken <- NULL
+  })
+
+  # an option set after registration still reaches the plot
+  withr::local_options(kplotly.test.family = "Raleway")
+  f <- fig(kplotly(weather, "date", "temp", theme = "lazy"))
+  expect_equal(f$layout$font$family, "Raleway")
+
+  expect_error(fig(kplotly(weather, "date", "temp", theme = "broken")),
+               "must return a list")
+})
