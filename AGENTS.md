@@ -25,6 +25,10 @@ maintenance, stability for the code that calls kplotly.r.
 - `kbosirany/kpkg.r`: writes the CI (`Dockerfile`, `.devcontainer/`,
   `.github/workflows/`, template version in their header). Update them
   with its functions, not by hand.
+- `kevin.orlando/kplotly.r.inrae` (forge INRAE): the INRAE theme and
+  palette, registered with `kply_register_theme()` when it is loaded. It
+  depends on kplotly.r, never the reverse: a change of the registries
+  reaches it.
 
 ## Decisions in force
 
@@ -45,6 +49,12 @@ maintenance, stability for the code that calls kplotly.r.
   `theme = "inrae"` breaks the code that calls it. Rejected: one INRAE
   package for both kggplot and kplotly.r (kggplot.inrae would then
   depend on kplotly.r).
+- 2026-12-24 (#12): `main` holds the last release and is the default
+  branch from 0.1.0, as in kggplot and kpkg.r. `kplotly.r.inrae` names the
+  branch it follows: its `dev` follows `dev`, its `main` follows `main`. A
+  remote without a branch (`kbosirany/kplotly.r`) gets the last release.
+  Release order: kplotly.r first, then `kplotly.r.inrae`, which requires
+  that version.
 
 ## Check a change
 
