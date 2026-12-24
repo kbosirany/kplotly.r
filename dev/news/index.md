@@ -1,5 +1,7 @@
 # Changelog
 
+## kplotly.r (development version)
+
 ## kplotly.r 0.1.0
 
 - First version: the plotly.js counterpart of kggplot, with the same
