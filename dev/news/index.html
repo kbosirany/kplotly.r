@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">kplotly.r</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.0.0.9000</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -34,18 +34,23 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.0.0.9000" id="kplotlyr-0009000">kplotly.r 0.0.0.9000<a class="anchor" aria-label="anchor" href="#kplotlyr-0009000"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.1.0" id="kplotlyr-010">kplotly.r 0.1.0<a class="anchor" aria-label="anchor" href="#kplotlyr-010"></a></h2>
+<ul><li>First version: the plotly.js counterpart of kggplot, with the same arguments, so a call switches from a static to an interactive plot by changing the function name.</li>
+<li>plotly.js 4.1.2 is embedded (the “cartesian” bundle, 1.5 MB): the package only depends on htmlwidgets, not on the plotly R package and its dependencies (ggplot2, dplyr, tidyr, data.table…).</li>
+<li>
+<code><a href="../reference/kplotly.html">kplotly()</a></code> draws a complete interactive plot in one call: several <code>y</code> columns (or <code>"all"</code>) stacked and coloured by series, colours shared across layers, legend entries shown once and toggling a level in every layer, titles, themes, palettes, legend position. The <code>vars</code> argument of kplot is accepted.</li>
+<li>Time series (<code>Date</code>/<code>POSIXct</code> <code>x</code>, <code>ts</code> input) get a range slider (<code>slider = TRUE</code>) and a unified hover by default.</li>
+<li>Layer types: <code>point</code>, <code>line</code>, <code>step</code>, <code>area</code>, <code>bar</code> (alias <code>col</code>), guessed from the data when omitted. Themes: <code>default</code>, <code>minimal</code>, <code>bw</code>. Palettes: <code>plotly</code>, <code>okabe_ito</code>. All in extensible registries.</li>
+<li>Composition: <code>+</code> between two <code>kplotly</code> objects, <code>kplotly(p, data)</code>, <code><a href="../reference/kply_modify.html">kply_add()</a></code>, and functions of the widget added with <code>+</code>. Modifiers: <code><a href="../reference/kply_modify.html">kply_labs()</a></code>, <code><a href="../reference/kply_modify.html">kply_theme()</a></code>, <code><a href="../reference/kply_modify.html">kply_palette()</a></code>, <code><a href="../reference/kply_modify.html">kply_legend()</a></code>, <code><a href="../reference/kply_modify.html">kply_slider()</a></code>, <code><a href="../reference/kply_modify.html">kply_layout()</a></code>, <code><a href="../reference/kply_modify.html">kply_config()</a></code>, <code><a href="../reference/kply_save.html">kply_save()</a></code>.</li>
+</ul><div class="section level3">
+<h3 id="changes-since-the-first-development-version-0-1-0">Changes since the first development version<a class="anchor" aria-label="anchor" href="#changes-since-the-first-development-version-0-1-0"></a></h3>
 <ul><li><p><code><a href="../reference/kply_register_theme.html">kply_register_theme()</a></code> accepts a function as <code>layout</code>, called each time a plot is built, like <code>kgg_register_theme()</code> in kggplot (<a href="https://github.com/kbosirany/kplotly.r/issues/10" class="external-link">#10</a>). A theme can then read options set after it was registered, such as a font family.</p></li>
 <li><p>Breaking: the theme and the palette <code>inrae</code> are removed, so kplotly.r refers to no institution, like kggplot (<a href="https://github.com/kbosirany/kplotly.r/issues/6" class="external-link">#6</a>). They move to the package <code>kplotly.r.inrae</code> (forge.inrae.fr/kevin.orlando/kplotly.r.inrae), which registers them when loaded. Replace <code>theme = "inrae"</code> with a neutral theme (<code>"minimal"</code>, <code>"bw"</code>) or load that package.</p></li>
 <li><p>A horizontal legend (<code>legend = "bottom"</code> or <code>"top"</code>) no longer covers the plot and the range slider when it has many entries: plotly.js reserves no margin for a legend anchored to the figure, so the widget now measures it and widens the margin on its side. A legend taller than a quarter of the figure scrolls (<code>maxheight</code>).</p></li>
-<li><p>First version: the plotly.js counterpart of kggplot, with the same arguments, so a call switches from a static to an interactive plot by changing the function name.</p></li>
-<li><p>plotly.js 4.1.2 is embedded (the “cartesian” bundle, 1.5 MB): the package only depends on htmlwidgets, not on the plotly R package and its dependencies (ggplot2, dplyr, tidyr, data.table…).</p></li>
-<li><p><code><a href="../reference/kplotly.html">kplotly()</a></code> draws a complete interactive plot in one call: several <code>y</code> columns (or <code>"all"</code>) stacked and coloured by series, colours shared across layers, legend entries shown once and toggling a level in every layer, titles, themes, palettes, legend position. The <code>vars</code> argument of kplot is accepted.</p></li>
-<li><p>Time series (<code>Date</code>/<code>POSIXct</code> <code>x</code>, <code>ts</code> input) get a range slider (<code>slider = TRUE</code>) and a unified hover by default.</p></li>
-<li><p>Layer types: <code>point</code>, <code>line</code>, <code>step</code>, <code>area</code>, <code>bar</code> (alias <code>col</code>), guessed from the data when omitted. Themes: <code>default</code>, <code>minimal</code>, <code>bw</code>. Palettes: <code>plotly</code>, <code>okabe_ito</code>. All in extensible registries.</p></li>
-<li><p>Composition: <code>+</code> between two <code>kplotly</code> objects, <code>kplotly(p, data)</code>, <code><a href="../reference/kply_modify.html">kply_add()</a></code>, and functions of the widget added with <code>+</code>. Modifiers: <code><a href="../reference/kply_modify.html">kply_labs()</a></code>, <code><a href="../reference/kply_modify.html">kply_theme()</a></code>, <code><a href="../reference/kply_modify.html">kply_palette()</a></code>, <code><a href="../reference/kply_modify.html">kply_legend()</a></code>, <code><a href="../reference/kply_modify.html">kply_slider()</a></code>, <code><a href="../reference/kply_modify.html">kply_layout()</a></code>, <code><a href="../reference/kply_modify.html">kply_config()</a></code>, <code><a href="../reference/kply_save.html">kply_save()</a></code>.</p></li>
 </ul></div>
-  </main></div>
+</div>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside></div>
 
 
     <footer><div class="pkgdown-footer-left">
